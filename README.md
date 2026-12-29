@@ -32,6 +32,7 @@ Opening `index.html` directly works for the calculator, but not for the Excel do
 | `excel.js` | Fills the workbook in the browser for the download |
 | `multi-method-valuation.xlsx` | Workbook template with the same calculations |
 | `index.html`, `style.css` | Page and styles |
+| `prism-light.webp`, `prism-dark.webp` | Background light of the two themes |
 | `katex/` | KaTeX, used for the formulas (MIT license, see `katex/LICENSE`) |
 
 ## Notes

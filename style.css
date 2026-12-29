@@ -1,12 +1,12 @@
 /* ------------------------------------------------------------------ tokens */
 :root {
   color-scheme: dark;
-  /* surfaces: near black to dark gray, no hue. Blue is kept for what can be pressed, chosen or read as data. */
+  /* Night prism: near black to dark gray, crossed by one beam of split light. Periwinkle marks what can be pressed or chosen. */
   --latar: #0d0d0f;
   --latar-2: #18181b;
-  --kaca-1: rgb(255 255 255 / .065);           /* primary glass: dashboard panels */
-  --kaca-2: rgb(255 255 255 / .04);        /* secondary glass: cards and groups inside a panel */
-  --kaca-3: rgb(255 255 255 / .07);           /* floating glass: header, tabs, tooltips */
+  --kaca-1: rgb(19 20 24 / .84);           /* primary glass: dashboard panels */
+  --kaca-2: rgb(255 255 255 / .045);        /* secondary glass: cards and groups inside a panel */
+  --kaca-3: rgb(19 20 24 / .84);           /* floating glass: header, tabs, tooltips */
   --kaca-padat: #1b1b1e;                   /* solid, where rows scroll underneath */
   --sorot: rgb(255 255 255 / .09);         /* hover */
   --sel: rgb(0 0 0 / .42);               /* editable cell */
@@ -22,15 +22,15 @@
   --teks: #f4f4f5;
   --redup: #afb0b6;
   /* accents */
-  --aksen: #9dc0ee;
-  --aksen-lembut: rgb(157 192 238 / .15);
-  --aksen-tepi: rgb(157 192 238 / .55);
-  --aksen-tekan: rgb(157 192 238 / .28);
-  /* the one filled action, the same in both themes */
-  --utama: linear-gradient(180deg, rgb(255 255 255 / .28), rgb(255 255 255 / 0)), #9dc0ee;
-  --utama-teks: #0f1b2d;
+  --aksen: #a9c2ff;
+  --aksen-lembut: rgb(140 174 251 / .16);
+  --aksen-tepi: rgb(140 174 251 / .55);
+  --aksen-tekan: rgb(140 174 251 / .3);
+  /* the one filled action: the prism at night, ink by day */
+  --utama: linear-gradient(100deg, #8caefb, #ddccff 55%, #96f4e8);
+  --utama-teks: #0c111d;
   --utama-bayang: 0 1px 2px rgb(0 0 0 / .3), 0 3px 8px rgb(0 0 0 / .22);
-  --emas: #e2b65a;                         /* the logo's second half */
+  --emas: #96f4e8;                         /* the logo's second half */
   --salah: #ff9a9a;
   --salah-latar: rgb(255 110 110 / .12);
   --salah-tepi: rgb(255 130 130 / .55);
@@ -43,7 +43,9 @@
   /* parts that need their own value in each theme */
   --teks-2: #dadadd;
   --salah-teks: #ffd0d0;
-  --cahaya-a: rgb(255 255 255 / .11); --cahaya-b: rgb(255 255 255 / .055); --cahaya-c: rgb(255 255 255 / .07);
+  --cahaya: url(prism-dark.webp) top right;   /* the light behind the glass */
+  --kepala-latar: color-mix(in srgb, var(--kaca-padat) 84%, transparent); --kepala-garis: var(--tepi);
+  --alas-teks: rgb(19 20 24 / .84);        /* under text that stands outside a panel */
   --rim: linear-gradient(145deg, rgb(255 255 255 / .32), rgb(255 255 255 / .09) 28%, rgb(255 255 255 / .05) 62%, rgb(255 255 255 / .2));
   --kilap: rgb(255 255 255 / .04);         /* light falling on a surface */
   --tombol: linear-gradient(180deg, rgb(255 255 255 / .15), rgb(255 255 255 / .05));
@@ -54,20 +56,21 @@
   --pil: linear-gradient(180deg, rgb(255 255 255 / .24), rgb(255 255 255 / .1));
   --pil-bayang: 0 1px 2px rgb(0 0 0 / .35), 0 3px 8px rgb(0 0 0 / .28);
   --garis-kuat: rgb(255 255 255 / .22);
-  --slider: #6f97cf;
-  --rel-kosong: rgb(255 255 255 / .24); --rel-isi: #9dc0ee; --rel-lewat: #47474d;
-  --label-usia: #29292c;
+  --slider: #678fdf;
+  --rel-kosong: rgb(255 255 255 / .24); --rel-isi: #96f4e8; --rel-lewat: #47474d;
+  --label-usia: #1b1d22;
   --jendela: rgb(0 0 0 / .25);            /* scrolling table */
-  --baris-pilih: #2f3a49;
+  --baris-pilih: #2b3448;
   --melayang: rgb(24 24 27 / .94);          /* tooltip and message */
   --gulung: rgb(255 255 255 / .25);
   /* liquid glass: the rim around what can be pressed, slid or floats. It changes from top to bottom only, so both ends of a capsule match its middle */
   --cair-tepi: linear-gradient(180deg, rgb(255 255 255 / .5), rgb(255 255 255 / .2));
   --alas: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / 0) 120px), var(--kaca-padat); --alas-bayang: 0 2px 4px rgb(0 0 0 / .22), 0 12px 32px rgb(0 0 0 / .4);   /* the floating side panel */
   --lintasan: rgb(0 0 0 / .36);          /* the channel a pill slides in */
+  --butir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
   /* shape and motion */
   --r-1: 16px; --r-2: 12px; --r-3: 10px;
-  --blur: blur(22px) saturate(150%);
+  --blur: blur(24px) saturate(160%);
   --cepat: .15s ease-out; --sedang: .28s;
   --lentur: cubic-bezier(.22, 1, .36, 1);
   --atas: 4.25rem;                         /* height of the docked header */
@@ -78,47 +81,44 @@
   --huruf: "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, Roboto, sans-serif;
 }
 
-/* Light theme: the same glass over daylight. Text, lines and series are darker steps of the same hues. */
+/* Full prism: white glass over the whole spectrum, ink text. Lines and series are darker steps of the same hues. */
 :root[data-tema="terang"] {
   color-scheme: light;
-  --latar: #e6edf7; --latar-2: #eef3fa;
-  --kaca-1: rgb(255 255 255 / .6); --kaca-2: rgb(255 255 255 / .55); --kaca-3: rgb(255 255 255 / .55); --kaca-padat: #eff4fb;
+  --latar: #8caefb; --latar-2: #e4f1ff;
+  --kaca-1: rgb(255 255 255 / .8); --kaca-2: rgb(255 255 255 / .6); --kaca-3: rgb(255 255 255 / .66); --kaca-padat: #f3f8ff;
   --sorot: rgb(35 80 140 / .07); --sel: rgb(255 255 255 / .85); --sel-fokus: #fff;
-  --garis: rgb(20 50 95 / .13); --garis-kuat: rgb(20 50 95 / .32); --tepi: rgb(20 50 95 / .2); --tepi-sel: #5f83b8;
+  --garis: rgb(30 55 110 / .16); --garis-kuat: rgb(20 50 95 / .32); --tepi: rgb(20 50 95 / .2); --tepi-sel: #6d86bb;
   --kilau: inset 0 1px 0 rgb(255 255 255 / .9); --cekung: inset 0 1px 3px rgb(20 50 95 / .14);
   --bayang: 0 1px 2px rgb(25 55 100 / .07), 0 10px 22px -14px rgb(25 55 100 / .28);
   --bayang-apung: 0 18px 40px -16px rgb(25 55 100 / .4), 0 2px 8px rgb(25 55 100 / .1);
-  --teks: #12233d; --teks-2: #2c3b50; --redup: #4a5a70;
-  --aksen: #2b5c9e; --aksen-lembut: rgb(43 92 158 / .11); --aksen-tepi: rgb(43 92 158 / .6); --aksen-tekan: rgb(43 92 158 / .24); --emas: #c08400;
+  --teks: #0c111d; --teks-2: #222c40; --redup: #333e55;
+  --aksen: #2c51ae; --aksen-lembut: rgb(103 143 223 / .18); --aksen-tepi: rgb(44 81 174 / .6); --aksen-tekan: rgb(103 143 223 / .34); --emas: #0c111d;
   --salah: #b3261e; --salah-teks: #8a1c15; --salah-latar: rgb(214 60 50 / .1); --salah-tepi: rgb(179 38 30 / .55);
   --m-ILP: #d03a96; --m-PUC: #c4502f; --m-EAN: #4146b8;
   --s-1: #566173; --s-2: #6a4ce2; --s-3: #c08400; --s-4: #17714a;
   --seri-dana: #0f1c2e; --seri-pvfb: #7485a0; --kisi: rgb(20 50 95 / .1); --nol: rgb(20 50 95 / .42);
-  --cahaya-a: rgb(104 162 238 / .5); --cahaya-b: rgb(84 134 208 / .26); --cahaya-c: rgb(120 176 240 / .42);
-  --rim: linear-gradient(145deg, #fff, rgb(255 255 255 / .7) 30%, rgb(20 50 95 / .13) 65%, rgb(43 92 158 / .28));
+  --cahaya: url(prism-light.webp) center; --blur: blur(26px) saturate(140%);
+  --kepala-latar: rgb(255 255 255 / .5); --kepala-garis: rgb(255 255 255 / .6); --alas-teks: rgb(255 255 255 / .55);
+  --rim: linear-gradient(145deg, #fff, rgb(255 255 255 / .75) 40%, rgb(255 255 255 / .45));
   --kilap: rgb(255 255 255 / .5); --tombol: linear-gradient(180deg, #fff, rgb(255 255 255 / .6));
-  --kartu: rgb(255 255 255 / .55);
+  --kartu: rgb(255 255 255 / .62);
   --pil: linear-gradient(180deg, #fff, #f3f8fe); --pil-bayang: 0 1px 2px rgb(20 50 95 / .16), 0 3px 8px rgb(20 50 95 / .12);
-  --slider: #2b5c9e;
-  --rel-kosong: #a9b8cd; --rel-isi: #14325c; --rel-lewat: #b7c4d6; --label-usia: #f4f8fd;
-  --utama: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / 0)), #14325c; --utama-teks: #fff; --utama-bayang: 0 1px 2px rgb(20 50 95 / .2), 0 3px 8px rgb(20 50 95 / .16);
-  --cair-tepi: linear-gradient(180deg, rgb(43 92 158 / .2), rgb(43 92 158 / .38)); --alas: linear-gradient(180deg, #fff, rgb(255 255 255 / 0) 120px), var(--kaca-padat); --alas-bayang: 0 2px 4px rgb(20 50 95 / .07), 0 12px 32px rgb(20 50 95 / .16);
-  --lintasan: rgb(43 92 158 / .11);
-  --jendela: rgb(255 255 255 / .5); --baris-pilih: #d3e6f5; --melayang: rgb(255 255 255 / .95); --gulung: rgb(20 50 95 / .35);
+  --slider: #678fdf;
+  --rel-kosong: #a9b8cd; --rel-isi: #2c51ae; --rel-lewat: #b7c4d6; --label-usia: #f4f8fd;
+  --utama: #0c111d; --utama-teks: #fff; --utama-bayang: 0 1px 2px rgb(20 50 95 / .2), 0 3px 8px rgb(20 50 95 / .16);
+  --cair-tepi: linear-gradient(180deg, rgb(12 17 29 / .16), rgb(12 17 29 / .28)); --alas: linear-gradient(180deg, #fff, rgb(255 255 255 / 0) 120px), var(--kaca-padat); --alas-bayang: 0 2px 4px rgb(20 50 95 / .07), 0 12px 32px rgb(20 50 95 / .16);
+  --lintasan: rgb(44 81 174 / .12);
+  --jendela: rgb(255 255 255 / .5); --baris-pilih: #d6e3fd; --melayang: rgb(255 255 255 / .95); --gulung: rgb(20 50 95 / .35);
 }
 
 /* -------------------------------------------------------------------- base */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--latar); scroll-padding-block: var(--kepala) 16px; interpolate-size: allow-keywords; }
 body { margin: 0; color: var(--teks); font: var(--f-4)/1.5 var(--huruf); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-/* The light behind the glass. One fixed layer, so scrolling never repaints it. */
+/* The light behind the glass, with a fine grain. One fixed layer, so scrolling never repaints it. */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(46vmax 38vmax at 88% -6%, var(--cahaya-a), transparent 70%),
-    radial-gradient(46vmax 40vmax at 42% 62%, var(--cahaya-b), transparent 70%),
-    radial-gradient(44vmax 34vmax at 92% 104%, var(--cahaya-c), transparent 70%),
-    linear-gradient(160deg, var(--latar), var(--latar-2) 60%, var(--latar));
+  background: var(--butir), var(--cahaya) / cover no-repeat var(--latar); background-blend-mode: soft-light, normal;
 }
 h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -.01em; }
@@ -156,7 +156,7 @@ button, .tombol { -webkit-tap-highlight-color: transparent; }
 
 /* ------------------------------------------------------------------ header */
 /* A square bar across the whole window. It is glass because the results pass beneath it. */
-.kepala { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px 20px; min-height: var(--atas); padding: 8px 20px 8px 14px; border-bottom: 1px solid var(--tepi); background: color-mix(in srgb, var(--kaca-padat) 84%, transparent); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.kepala { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px 20px; min-height: var(--atas); padding: 8px 20px 8px 14px; border-bottom: 1px solid var(--kepala-garis); background: var(--kepala-latar); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
 .merek { display: flex; align-items: center; gap: 14px; min-width: 0; }
 /* A fund built up over the working years, then paid out in retirement. */
 .logo { width: 36px; height: 36px; flex: none; stroke-width: 2.4; stroke-linejoin: round; }
@@ -237,7 +237,7 @@ fieldset.aktif { border-color: var(--warna); }
 #ulang { margin-top: 14px; width: 100%; }
 
 /* ------------------------------------------------------- method and tabs */
-.method { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-inline: 4px; }
+.method { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; border-radius: var(--r-1); background: var(--alas-teks); }
 .method h2 { font-size: var(--f-5); }
 .method p { flex: 1 1 320px; max-width: var(--teks-lebar); color: var(--redup); font-size: var(--f-3); line-height: 1.45; text-wrap: pretty; }
 .pilih { position: relative; display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--garis); border-radius: 999px; background: var(--lintasan); box-shadow: var(--cekung); }
@@ -264,7 +264,7 @@ fieldset.aktif { border-color: var(--warna); }
 .tab.lanjut { -webkit-mask-image: linear-gradient(to right, transparent, black var(--ki), black calc(100% - var(--ka)), transparent); mask-image: linear-gradient(to right, transparent, black var(--ki), black calc(100% - var(--ka)), transparent); }
 .tab button { flex: 1 0 auto; min-height: 42px; padding: 8px 14px; font-size: var(--f-3); line-height: 1.25; white-space: nowrap; }
 
-.peringatan { margin-top: 14px; padding: 10px 16px; border: 1px solid var(--salah-tepi); border-radius: var(--r-2); background: var(--salah-latar); color: var(--salah-teks); font-size: var(--f-3); }
+.peringatan { margin-top: 14px; padding: 10px 16px; border: 1px solid var(--salah-tepi); border-radius: var(--r-2); background: linear-gradient(var(--salah-latar), var(--salah-latar)), var(--kaca-padat); color: var(--salah-teks); font-size: var(--f-3); }
 
 /* ----------------------------------------------------------------- results */
 #hasil { outline: none; transition: opacity var(--sedang); }
@@ -392,7 +392,7 @@ td.pilihan { background: var(--aksen-lembut); }
 :is(#isirumus, .isi) .simbol dd { color: var(--teks-2); }
 :is(#isirumus, .isi) .simbol .katex { font-size: 1rem; }
 
-footer { color: var(--redup); font-size: var(--f-3); margin: 24px 4px 0; padding-top: 14px; border-top: 1px solid var(--garis); }
+footer { margin-top: 16px; padding: 12px 16px; border-radius: var(--r-1); background: var(--alas-teks); color: var(--redup); font-size: var(--f-3); }
 footer p { max-width: var(--teks-lebar); text-wrap: pretty; }
 .tafsir, .catatan, .method p, footer { font-variant-numeric: proportional-nums; }
 noscript { display: block; padding: 24px; text-align: center; }
@@ -536,7 +536,7 @@ table.hidup .penting > :last-child { border-radius: 0 6px 6px 0; padding-inline-
 /* ------------------------------------------------------- tablet and phone */
 @media (max-width: 900px) {
   :root { --kepala: 12px; }
-  .kepala { position: relative; flex-wrap: wrap; min-height: 0; padding: 12px; border-bottom: 1px solid var(--tepi); }
+  .kepala { position: relative; flex-wrap: wrap; min-height: 0; padding: 12px; }
   .merek { flex: 999 1 auto; }
   .aksi, .aksi > * { flex: 1 1 auto; }   /* on a row of their own the buttons fill it; beside the title they keep their size */
   .tata { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 32px; gap: 16px; }
@@ -597,7 +597,7 @@ table.hidup .penting > :last-child { border-radius: 0 6px 6px 0; padding-inline-
 #cetak { display: none; }
 /* Paper: dark ink on white, results only. */
 @media print {
-  :root, :root[data-tema] { color-scheme: light; --teks: #14202f; --teks-2: #14202f; --label-usia: #fff; --garis-kuat: #8794a8; --rel-kosong: #b9c5d6; --rel-lewat: #a9b6c9; --baris-pilih: #e4ecf7; --redup: #4c5a6d; --latar: #fff; --latar-2: #fff; --kaca-1: #fff; --kaca-padat: #fff; --garis: #cfd7e2; --kisi: #dde3ec; --nol: #8794a8; --seri-dana: #14202f; --aksen-lembut: #e2f3fa; --m-ILP: #d03a96; --m-PUC: #c4502f; --m-EAN: #4146b8; --s-1: #566173; --s-2: #6a4ce2; --s-3: #c08400; --s-4: #17714a; }
+  :root, :root[data-tema] { color-scheme: light; --rel-isi: #2c51ae; --aksen: #2c51ae; --emas: #0c111d; --teks: #14202f; --teks-2: #14202f; --label-usia: #fff; --garis-kuat: #8794a8; --rel-kosong: #b9c5d6; --rel-lewat: #a9b6c9; --baris-pilih: #e4ecf7; --redup: #4c5a6d; --latar: #fff; --latar-2: #fff; --kaca-1: #fff; --kaca-padat: #fff; --garis: #cfd7e2; --kisi: #dde3ec; --nol: #8794a8; --seri-dana: #14202f; --aksen-lembut: #e2f3fa; --m-ILP: #d03a96; --m-PUC: #c4502f; --m-EAN: #4146b8; --s-1: #566173; --s-2: #6a4ce2; --s-3: #c08400; --s-4: #17714a; }
   .lompat, #kabar, body::before, aside, .aksi, .status, .tab, .kendali, .kaca::before { display: none; }
   .kaca, .lembar, .lembar:not(.kaca), .kpi > div { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .kepala { position: static; min-height: 0; padding: 0 0 10px; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -610,5 +610,5 @@ table.hidup .penting > :last-child { border-radius: 0 6px 6px 0; padding-inline-
   .usia * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #cetak { display: block; max-width: none; margin: 0 0 12px; font-size: 11px; }
   :is(.tahunan, .gulir).lanjut { -webkit-mask: none !important; mask: none !important; }
-  .pilih { background: none; box-shadow: none; }
+  .pilih, .method, footer { background: none; box-shadow: none; }
 }

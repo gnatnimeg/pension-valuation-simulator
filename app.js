@@ -423,7 +423,7 @@
   /* A table that scrolls sideways can be reached and scrolled with the keyboard. */
   function tandaiGulir() {
     document.querySelectorAll('.gulir').forEach(g => {
-      if (g.scrollWidth > g.clientWidth + 1) { g.tabIndex = 0; g.setAttribute('role', 'region'); g.setAttribute('aria-label', g.closest('.lembar').querySelector('h3').textContent); }
+      if (g.scrollWidth > g.clientWidth + 1) { g.tabIndex = 0; g.setAttribute('role', 'region'); g.setAttribute('aria-label', g.closest('.lembar, .panel').querySelector('h3, summary span').textContent); }
       else ['tabindex', 'role', 'aria-label'].forEach(a => g.removeAttribute(a));
     });
     document.querySelectorAll('.gulir, .tahunan').forEach(tepi);
@@ -672,7 +672,7 @@
   const akar = document.documentElement;
   function tandaiTema() {
     const terang = akar.dataset.tema === 'terang', t = `Switch to ${terang ? 'dark' : 'light'} theme`, b = $('#tema');
-    b.title = t; b.setAttribute('aria-label', t); $('meta[name=theme-color]').content = terang ? '#eff4fb' : '#1b1b1e';
+    b.title = t; b.setAttribute('aria-label', t); $('meta[name=theme-color]').content = terang ? '#c6d7fc' : '#131418';
   }
   $('#tema').addEventListener('click', () => {
     const terang = akar.dataset.tema !== 'terang';
@@ -684,6 +684,7 @@
     if (document.startViewTransition && !tenang.matches && !document.hidden) document.startViewTransition(pasang); else pasang();
   });
   tandaiTema(); pasangGeser();
+  addEventListener('load', () => ['light', 'dark'].forEach(t => { new Image().src = `prism-${t}.webp`; }));   // the other theme's picture is ready before the first switch
   $('.lompat').addEventListener('click', e => { e.preventDefault(); $('#hasil').focus({ preventScroll: true }); $('.method').scrollIntoView(); });   // the address holds the inputs, so it must not change
   /* Side panels. Beside the results one bar holds all their icons: upright when no panel is open, and as a switch in the header of the open one. On a phone they are folding cards. */
   const panel = [...document.querySelectorAll('.panel')], pilihPanel = $('#pilihpanel'), samping = $('aside');
