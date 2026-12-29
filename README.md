@@ -23,6 +23,10 @@ python -m http.server 8123 --bind 127.0.0.1
 
 Opening `index.html` directly works for the calculator, but not for the Excel download.
 
+## Publishing
+
+Every push to `main` is published to the live site by Vercel.
+
 ## Files
 
 | File | Purpose |
